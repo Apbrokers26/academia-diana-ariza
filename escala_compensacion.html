@@ -41,6 +41,13 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 .fine{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.08);font-size:13.5px;line-height:1.55;color:#E6ECFA}
 .fine b{color:var(--g1)}
 .fine p+p{margin-top:8px}
+.photo{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 14px;border:2px dashed var(--g2);border-radius:14px;background:#FFFAF0;cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--navy)}
+.photo img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:10px;border:1.5px solid var(--g2);flex:none}
+.photo b{display:block;font-size:15px}.photo span{font-size:13px;color:var(--mut)}
+.photo .go{margin-left:auto;font-weight:800;color:var(--gold);white-space:nowrap}
+.lb{position:fixed;inset:0;background:rgba(10,20,45,.88);display:none;z-index:50;overflow:auto;padding:16px;text-align:center}
+.lb.on{display:block}.lb img{max-width:min(100%,760px);height:auto;border-radius:12px;background:#fff}
+.lb button{position:sticky;top:0;float:right;font:inherit;font-weight:800;font-size:15px;border:0;border-radius:10px;padding:9px 16px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--navy);cursor:pointer}
 .note{font-size:12px;color:var(--mut);margin-top:12px}
 @media(max-width:560px){.pct{width:66px;font-size:19px}.amt b{font-size:19px}.amt small{font-size:10.5px}.half{padding:8px 9px}.hd i{width:66px}.br{font-size:16px}.br span:last-child{font-size:18px}h1{font-size:25px}}
 </style>
@@ -65,6 +72,7 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 <div class="rule"><b>⚖️ Regla del tope de 50%</b><ul><li>No más del 50% de tu volumen puede venir de tu línea más grande.</li><li>Ejemplo: para $1.5M en total, solo $750K pueden venir de una línea; el resto debe venir de las demás.</li></ul></div>
 </div>
 <p class="note">Todos los montos son producción emitida y pagada (issued paid).</p>
+<button class="photo" data-img="compensacion_plan.png"><img src="compensacion_plan.png" alt=""><div><b>Ver la imagen original del plan</b><span>Compensation Plan · toca para ampliar</span></div><span class="go">Ver ›</span></button>
 </div>
 
 <div class="pane" id="bonus">
@@ -76,8 +84,10 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 <p><b>En español:</b> Para recibir un bono, el productor debe estar en buen estado con FFL. FFL se reserva el derecho de descontar deuda de leads, deuda con la aseguradora, costos de licencias o cualquier saldo pendiente que haya pasado a FFL, del bono de producción de la persona. El volumen se calcula por mes calendario. El monto mínimo que un productor puede ganar es $650.</p>
 </div>
 </div>
+<button class="photo" data-img="compensacion_bonos.png"><img src="compensacion_bonos.png" alt=""><div><b>Ver la imagen original de los bonos</b><span>Monthly Producer Bonus · toca para ampliar</span></div><span class="go">Ver ›</span></button>
 </div>
 </div>
+<div class="lb" id="lb"><button id="lbx">Cerrar ✕</button><img id="lbi" alt=""></div>
 <script>
 const B=[[145,"$1,000,000","10 pólizas emitidas y pagadas de $50,000 c/u"],[140,"$750,000","10 pólizas emitidas y pagadas de $50,000 c/u"],[135,"$500,000","8 pólizas emitidas y pagadas de $50,000 c/u"],[130,"$400,000","6 pólizas emitidas y pagadas de $50,000 c/u"],[125,"$250,000","4 pólizas emitidas y pagadas de $50,000 c/u"],[120,"$200,000","3 pólizas emitidas y pagadas de $40,000 c/u"]];
 const P=[[115,"$40,000","$150,000"],[110,"$35,000","$125,000"],[105,"$30,000","$100,000"],[100,"$25,000","$75,000"],[95,"$20,000","$50,000"],[90,"$15,000","$40,000"],[85,"$10,000","$30,000"]];
@@ -86,5 +96,7 @@ document.getElementById('builder').innerHTML=B.map(r=>`<div class="row"><div cla
 document.getElementById('prod').innerHTML=P.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt two"><div class="half"><b>${r[1]}</b><small>Producción personal</small></div><div class="half"><b>${r[2]}</b><small>Jerarquía total</small></div></div></div>`).join('')+`<div class="row start"><div class="pct">80%</div><div class="amt"><b>CONTRATO INICIAL</b></div></div>`;
 document.getElementById('bl').innerHTML=K.map(k=>`<div class="br"><span>${k[0]} EN VIDA</span><span>$${k[1].toLocaleString('en-US')}</span></div>`).join('');
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')});
+document.querySelectorAll('.photo').forEach(b=>b.onclick=()=>{document.getElementById('lbi').src=b.dataset.img;document.getElementById('lb').classList.add('on')});
+const lb=document.getElementById('lb');lb.onclick=e=>{if(e.target!==document.getElementById('lbi'))lb.classList.remove('on')};
 </script>
 </body></html>
