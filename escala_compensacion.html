@@ -89,25 +89,27 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 </div>
 
 <div class="pane" id="bonus">
+<button class="planimg" data-img="compensacion_bonos.png" type="button"><img src="compensacion_bonos.png" alt="Family First Life, bono mensual de productor"><span>Toca la imagen para ampliarla</span></button>
+<details class="txt"><summary>Ver los bonos en texto</summary>
 <div class="bonus">
-<div class="t"><b>PRODUCER BONUS</b><small>Bono mensual · según volumen mensual de vida emitido y pagado</small></div>
+<div class="t"><b>BONO MENSUAL DE PRODUCTOR</b><small>Según el volumen mensual de seguros de vida emitido y pagado</small></div>
+<div class="br" style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#CBD5EE"><span>Volumen de vida</span><span style="font-size:13px;-webkit-text-fill-color:#CBD5EE">Bono mensual</span></div>
 <div id="bl"></div>
 <div class="fine">
-<p><b>Condiciones (texto original):</b> Any producer receiving a bonus must be in good standing with FFL. FFL reserves the right to garnish any lead debt, carrier debt, licensing fees or any outstanding balance that has rolled to FFL from the person production bonus. Volume is based on the calendar month. The minimum amount a producer can earn is $650.</p>
-<p><b>En español:</b> Para recibir un bono, el productor debe estar en buen estado con FFL. FFL se reserva el derecho de descontar deuda de leads, deuda con la aseguradora, costos de licencias o cualquier saldo pendiente que haya pasado a FFL, del bono de producción de la persona. El volumen se calcula por mes calendario. El monto mínimo que un productor puede ganar es $650.</p>
+<p><b>Condiciones:</b> Para recibir un bono, el productor debe estar en buen estado con FFL. FFL se reserva el derecho de descontar del bono del productor cualquier deuda de leads, deuda con la aseguradora, costos de licencias o saldo pendiente que haya pasado a FFL.</p>
+<p>El volumen se calcula por mes calendario. El pago mínimo del bono es $650.</p>
 </div>
 </div>
-<button class="photo" data-img="compensacion_bonos.png"><img src="compensacion_bonos.png" alt=""><div><b>Ver la imagen original de los bonos</b><span>Monthly Producer Bonus · toca para ampliar</span></div><span class="go">Ver ›</span></button>
-</div>
+</details>
 </div>
 <div class="lb" id="lb"><button id="lbx">Cerrar ✕</button><img id="lbi" alt=""></div>
 <script>
 const B=[[145,"$1.5 millones","15+ líneas de producción de $25,000 c/u"],[135,"$1 millón","10+ líneas de producción de $25,000 c/u"],[130,"$750,000","8+ líneas de producción de $25,000 c/u"],[125,"$600,000","6+ líneas de producción de $25,000 c/u"],[120,"$400,000","6+ líneas de producción de $25,000 c/u"]];
 const P=[[115,"$75,000","$300,000"],[110,"$60,000","$200,000"],[105,"$50,000","$150,000"],[100,"$40,000","$100,000"],[95,"$30,000",""],[90,"$25,000",""],[85,"$15,000",""]];
-const K=[["$20K",650],["$30K",1200],["$40K",1600],["$50K",2000],["$75K",4000],["$100K",8000],["$125K",10000],["$150K",15000],["$200K",20000]];
+const K=[["$20,000",650],["$30,000",1200],["$40,000",1600],["$50,000",2000],["$75,000",4000],["$100,000",8000],["$125,000",10000],["$150,000",15000],["$200,000",20000]];
 document.getElementById('builder').innerHTML=B.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt"><b>${r[1]}</b><small>${r[2]} · producción total de jerarquía emitida y pagada</small></div></div>`).join('');
 document.getElementById('prod').innerHTML=P.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt two"><div class="half"><b>${r[1]}</b><small>Producción personal</small></div>${r[2]?`<div class="half"><b>${r[2]}</b><small>Jerarquía total</small></div>`:""}</div></div>`).join('')+`<div class="row start"><div class="pct">80%</div><div class="amt"><b>CONTRATO INICIAL</b></div></div>`;
-document.getElementById('bl').innerHTML=K.map(k=>`<div class="br"><span>${k[0]} EN VIDA</span><span>$${k[1].toLocaleString('en-US')}</span></div>`).join('');
+document.getElementById('bl').innerHTML=K.map(k=>`<div class="br"><span>${k[0]}</span><span>$${k[1].toLocaleString('en-US')}</span></div>`).join('');
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')});
 document.querySelectorAll('.photo,.planimg').forEach(b=>b.onclick=()=>{document.getElementById('lbi').src=b.dataset.img;document.getElementById('lb').classList.add('on')});
 const lb=document.getElementById('lb');lb.onclick=e=>{if(e.target!==document.getElementById('lbi'))lb.classList.remove('on')};
