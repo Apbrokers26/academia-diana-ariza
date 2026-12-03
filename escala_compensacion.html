@@ -48,6 +48,12 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 .lb{position:fixed;inset:0;background:rgba(10,20,45,.88);display:none;z-index:50;overflow:auto;padding:16px;text-align:center}
 .lb.on{display:block}.lb img{max-width:min(100%,760px);height:auto;border-radius:12px;background:#fff}
 .lb button{position:sticky;top:0;float:right;font:inherit;font-weight:800;font-size:15px;border:0;border-radius:10px;padding:9px 16px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--navy);cursor:pointer}
+.planimg{display:block;width:100%;max-width:560px;margin:0 auto 14px;padding:0;border:2px solid var(--g2);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;font:inherit}
+.planimg img{display:block;width:100%;height:auto}
+.planimg span{display:block;padding:8px;font-size:13px;color:var(--mut);background:#FFFAF0}
+.txt{margin-top:6px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.txt>summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--navy)}
+.txt[open]>summary{margin-bottom:12px}
 .note{font-size:12px;color:var(--mut);margin-top:12px}
 @media(max-width:560px){.pct{width:66px;font-size:19px}.amt b{font-size:19px}.amt small{font-size:10.5px}.half{padding:8px 9px}.hd i{width:66px}.br{font-size:16px}.br span:last-child{font-size:18px}h1{font-size:25px}}
 </style>
@@ -62,17 +68,24 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 </div>
 
 <div class="pane on" id="plan">
-<h2>Contratos Builder</h2>
+<button class="planimg" data-img="compensacion_plan.png" type="button"><img src="compensacion_plan.png" alt="Plan de compensación, cuadrícula de compensación"><span>Toca la imagen para ampliarla</span></button>
+<details class="txt"><summary>Ver el plan en texto</summary>
+<h2>Contratos de constructor</h2>
 <div id="builder"></div>
-<div class="hd"><i></i><div>Contrato Producer · producción personal pagada</div><div>Contrato Builder · jerarquía total pagada</div></div>
+<div class="hd"><i></i><div>Contrato de productor · producción personal emitida y pagada</div><div>Contrato de constructor · jerarquía total emitida y pagada</div></div>
 <div id="prod"></div>
+<h2 style="margin-top:20px">Reglas del plan</h2>
 <div class="rules">
-<div class="rule"><b>🚀 Sube de nivel</b><ul><li>Alcanza el volumen requerido durante 2 meses consecutivos.</li><li>El mes de producción termina el último día calendario.</li><li>El volumen personal + el del equipo cuentan para la promoción.</li></ul></div>
-<div class="rule"><b>💼 Mantén tu rango</b><ul><li>Alcanza tu volumen requerido al menos una vez cada 3 meses.</li></ul></div>
-<div class="rule"><b>⚖️ Regla del tope de 50%</b><ul><li>No más del 50% de tu volumen puede venir de tu línea más grande.</li><li>Ejemplo: para $1.5M en total, solo $750K pueden venir de una línea; el resto debe venir de las demás.</li></ul></div>
+<div class="rule"><b>Calificación</b><ul><li>Para ascender a un nuevo nivel de compensación, se debe alcanzar la producción requerida durante dos meses consecutivos.</li></ul></div>
+<div class="rule"><b>Permanencia</b><ul><li>Se mantiene la posición por 3 meses consecutivos. Si no se cumple con la producción requerida, se reevaluará la compensación.</li></ul></div>
+<div class="rule"><b>Ascensos</b><ul><li>Se sube una posición a la vez, en orden consecutivo (80% → 85% → 90% → etc.).</li></ul></div>
+<div class="rule"><b>Producción gerencial</b><ul><li>Para los contratos de constructor, solo cuenta la producción total de la jerarquía (equipo). La producción personal no se incluye.</li></ul></div>
+<div class="rule"><b>Regla del 50%</b><ul><li>Ninguna línea directa de producción puede representar más del 50% de la producción total de la jerarquía. Si supera el 50%, solo se acreditará el 50% para esa línea.</li></ul></div>
+<div class="rule"><b>Persistencia mínima</b><ul><li>60% en ventas personales.</li><li>70% en ventas de equipo (jerarquía).</li></ul></div>
+<div class="rule"><b>Deudas pendientes</b><ul><li>No se aprobarán incrementos de compensación si existen deudas pendientes.</li></ul></div>
 </div>
-<p class="note">Todos los montos son producción emitida y pagada (issued paid).</p>
-<button class="photo" data-img="compensacion_plan.png"><img src="compensacion_plan.png" alt=""><div><b>Ver la imagen original del plan</b><span>Compensation Plan · toca para ampliar</span></div><span class="go">Ver ›</span></button>
+</details>
+<p class="note">Todos los montos son producción emitida y pagada.</p>
 </div>
 
 <div class="pane" id="bonus">
@@ -89,14 +102,14 @@ h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
 </div>
 <div class="lb" id="lb"><button id="lbx">Cerrar ✕</button><img id="lbi" alt=""></div>
 <script>
-const B=[[145,"$1,000,000","10 pólizas emitidas y pagadas de $50,000 c/u"],[140,"$750,000","10 pólizas emitidas y pagadas de $50,000 c/u"],[135,"$500,000","8 pólizas emitidas y pagadas de $50,000 c/u"],[130,"$400,000","6 pólizas emitidas y pagadas de $50,000 c/u"],[125,"$250,000","4 pólizas emitidas y pagadas de $50,000 c/u"],[120,"$200,000","3 pólizas emitidas y pagadas de $40,000 c/u"]];
-const P=[[115,"$40,000","$150,000"],[110,"$35,000","$125,000"],[105,"$30,000","$100,000"],[100,"$25,000","$75,000"],[95,"$20,000","$50,000"],[90,"$15,000","$40,000"],[85,"$10,000","$30,000"]];
+const B=[[145,"$1.5 millones","15+ líneas de producción de $25,000 c/u"],[135,"$1 millón","10+ líneas de producción de $25,000 c/u"],[130,"$750,000","8+ líneas de producción de $25,000 c/u"],[125,"$600,000","6+ líneas de producción de $25,000 c/u"],[120,"$400,000","6+ líneas de producción de $25,000 c/u"]];
+const P=[[115,"$75,000","$300,000"],[110,"$60,000","$200,000"],[105,"$50,000","$150,000"],[100,"$40,000","$100,000"],[95,"$30,000",""],[90,"$25,000",""],[85,"$15,000",""]];
 const K=[["$20K",650],["$30K",1200],["$40K",1600],["$50K",2000],["$75K",4000],["$100K",8000],["$125K",10000],["$150K",15000],["$200K",20000]];
-document.getElementById('builder').innerHTML=B.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt"><b>${r[1]}</b><small>${r[2]} · jerarquía total emitida y pagada</small></div></div>`).join('');
-document.getElementById('prod').innerHTML=P.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt two"><div class="half"><b>${r[1]}</b><small>Producción personal</small></div><div class="half"><b>${r[2]}</b><small>Jerarquía total</small></div></div></div>`).join('')+`<div class="row start"><div class="pct">80%</div><div class="amt"><b>CONTRATO INICIAL</b></div></div>`;
+document.getElementById('builder').innerHTML=B.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt"><b>${r[1]}</b><small>${r[2]} · producción total de jerarquía emitida y pagada</small></div></div>`).join('');
+document.getElementById('prod').innerHTML=P.map(r=>`<div class="row"><div class="pct">${r[0]}%</div><div class="amt two"><div class="half"><b>${r[1]}</b><small>Producción personal</small></div>${r[2]?`<div class="half"><b>${r[2]}</b><small>Jerarquía total</small></div>`:""}</div></div>`).join('')+`<div class="row start"><div class="pct">80%</div><div class="amt"><b>CONTRATO INICIAL</b></div></div>`;
 document.getElementById('bl').innerHTML=K.map(k=>`<div class="br"><span>${k[0]} EN VIDA</span><span>$${k[1].toLocaleString('en-US')}</span></div>`).join('');
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')});
-document.querySelectorAll('.photo').forEach(b=>b.onclick=()=>{document.getElementById('lbi').src=b.dataset.img;document.getElementById('lb').classList.add('on')});
+document.querySelectorAll('.photo,.planimg').forEach(b=>b.onclick=()=>{document.getElementById('lbi').src=b.dataset.img;document.getElementById('lb').classList.add('on')});
 const lb=document.getElementById('lb');lb.onclick=e=>{if(e.target!==document.getElementById('lbi'))lb.classList.remove('on')};
 </script>
 </body></html>
