@@ -1263,6 +1263,15 @@ function openModule(idx) {
   document.getElementById('det-title').textContent = mod.title;
   document.getElementById('det-desc').textContent = mod.desc;
   document.getElementById('det-body').textContent = `${mod.desc}. Aquí encontrarás el contenido, videos y materiales de este módulo.`;
+  if (mod.id === 11) {
+    document.getElementById('det-body').insertAdjacentHTML('beforeend',
+      '<span style="display:block;margin-top:16px">'
+      + '<strong style="display:block;margin-bottom:6px">Costo aproximado de licencias de no residente en EE. UU.</strong>'
+      + '<span style="display:block;margin-bottom:10px">Van desde unos $15 hasta $355 por estado. La mayoría está entre $35 y $200.</span>'
+      + '<a href="licencias_costos_estados.jpg" target="_blank" rel="noopener"><img src="licencias_costos_estados.jpg" alt="Mapa de Estados Unidos con el costo aproximado de la licencia en cada estado" style="width:100%;height:auto;border-radius:10px;border:1px solid #DCE5F5"/></a>'
+      + '<span style="display:block;margin-top:8px;font-size:13px"><strong>Esto es solo un estimado.</strong> El valor puede variar según el estado y cambiar con el tiempo. Confirma el costo vigente en NIPR antes de aplicar. Toca el mapa para ampliarlo.</span>'
+      + '</span>');
+  }
   
   const media = document.getElementById('det-media');
   if (mod.thumb) {
