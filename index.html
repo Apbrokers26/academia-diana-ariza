@@ -423,7 +423,8 @@ const SUBMODULES = {
     {id:"10-1", title:"Presentacion Academia de Plataformas", desc:"Google Slides con todas las herramientas del Top Producer", type:"slides", url:"https://docs.google.com/presentation/d/1wkJGKSj8fTQmtB20bjqQskFn4BiTNYJ6-LubSoJbJfE/preview"}
   ],
   11: [
-    {id:"11-1", title:"Video Como Solicitar Nuevas Licencias", desc:"Paso a paso para expandir tu mercado a otros estados", type:"video", url:"https://drive.google.com/file/d/1_VjL0ciC8D3kwhmsIy3290xGb5Rga1Al/preview"}
+    {id:"11-1", title:"Video Como Solicitar Nuevas Licencias", desc:"Paso a paso para expandir tu mercado a otros estados", type:"video", url:"https://drive.google.com/file/d/1_VjL0ciC8D3kwhmsIy3290xGb5Rga1Al/preview"},
+    {id:"11-2", title:"Instructivo interactivo: cómo sacar tu licencia en NIPR", desc:"Paso a paso con fotos: de “Start now” hasta el pago", type:"interactive", url:"licencia_nipr.html"}
   ],
   12: [
     {id:"12-1", title:"PDF Como Descargar Crankwheel", desc:"Guia paso a paso para instalar y usar Crankwheel", type:"pdf", url:"https://drive.google.com/file/d/19X7zb9SLyYlWXikHe-dU4RzAPUVmPF7z/preview"}
@@ -1266,10 +1267,10 @@ function openModule(idx) {
   if (mod.id === 11) {
     document.getElementById('det-body').insertAdjacentHTML('beforeend',
       '<span style="display:block;margin-top:16px">'
-      + '<strong style="display:block;margin-bottom:6px">Costo aproximado de licencias de no residente en EE. UU.</strong>'
+      + '<strong style="display:block;margin-bottom:6px">Conoce el costo aproximado de las licencias por estado</strong>'
       + '<span style="display:block;margin-bottom:10px">Van desde unos $15 hasta $355 por estado. La mayoría está entre $35 y $200.</span>'
       + '<a href="licencias_costos_estados.jpg" target="_blank" rel="noopener"><img src="licencias_costos_estados.jpg" alt="Mapa de Estados Unidos con el costo aproximado de la licencia en cada estado" style="width:100%;height:auto;border-radius:10px;border:1px solid #DCE5F5"/></a>'
-      + '<span style="display:block;margin-top:8px;font-size:13px"><strong>Esto es solo un estimado.</strong> El valor puede variar según el estado y cambiar con el tiempo. Confirma el costo vigente en NIPR antes de aplicar. Toca el mapa para ampliarlo.</span>'
+      + '<span style="display:block;margin-top:8px;font-size:13px"><strong>Nota:</strong> Estos valores pueden variar de acuerdo a decisiones de cada estado. Es un aproximado. Toca el mapa para ampliarlo.</span>'
       + '</span>');
   }
   
