@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split de comisión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: una columna en celular, formulario a la izquierda y resultado a la derecha en pantalla ancha */
+:root{--navy:#101D42;--electric:#0066FF;--cloud:#F2F6FC;--ink:#101D42;--yellow:#F2C230;--muted:#5B6683;--line:#DCE4F2;--font:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--navy);background-image:linear-gradient(180deg,#101D42 0%,#0B3A9A 100%);background-attachment:fixed;color:#fff;min-height:100%;padding:20px 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:980px;margin:0 auto}
+header{margin-bottom:20px}
+.brand{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:6px 0 6px;font-weight:700;text-wrap:balance}
+.sub{margin:0;color:#C9D6F2;font-size:16px;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:start}
+@media (min-width:860px){.grid{grid-template-columns:1.05fr 1fr}}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:20px}
+.card h2{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--electric);margin:0 0 14px}
+.card h2:not(:first-child){margin-top:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin-bottom:12px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:500;color:var(--muted)}
+input,select{font-family:var(--font);font-size:17px;color:var(--ink);background:var(--cloud);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+input[readonly]{background:#E7ECF6;color:var(--muted);cursor:not-allowed}
+input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-offset:1px;border-color:var(--electric)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.presets button{font-family:var(--font);font-size:15px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid var(--electric);background:#fff;color:var(--electric);cursor:pointer}
+.presets button[aria-pressed="true"]{background:var(--electric);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin:0 0 4px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line);margin:4px 0 6px}
+.bar i{display:block;height:100%;transition:width .2s}
+.bar .a{background:var(--electric)}
+.bar .b{background:var(--yellow)}
+.barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:500}
+.side{display:grid;gap:16px}
+.person{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px}
+.person .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.person .name{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.person .pct{font-size:14px;font-weight:600;color:var(--navy);background:var(--yellow);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.person.b .pct{background:#fff}
+.lines{display:grid;gap:6px;font-size:16px;color:#C9D6F2;font-variant-numeric:tabular-nums}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines .minus span:last-child{color:#FFB4B4}
+.net{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(255,255,255,.25);margin-top:12px;padding-top:12px}
+.net span:first-child{font-size:15px;font-weight:500;color:#C9D6F2}
+.net strong{font-size:clamp(30px,8vw,38px);font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.person.a .net strong{color:var(--yellow)}
+.adl{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--yellow);color:var(--navy);border-radius:16px;padding:16px 20px}
+.adl-t{display:block;font-size:16px;font-weight:700}
+.adl-s{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:2px}
+.adl strong{font-size:clamp(28px,7vw,36px);font-weight:800;font-variant-numeric:tabular-nums}
+.warn{background:#FFE9A8;color:var(--navy);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500}
+.warn[hidden],.field[hidden]{display:none}
+.steps{background:rgba(0,0,0,.18);border-radius:14px;padding:14px 18px;font-size:15px;color:#C9D6F2;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.steps div{display:flex;justify-content:space-between;gap:12px}
+.steps b{color:#fff;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:var(--font);font-size:16px;font-weight:700;border:0;border-radius:12px;padding:13px 20px;cursor:pointer}
+.btn.main{background:var(--yellow);color:var(--navy);flex:1 1 200px}
+.btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+#msg{font-size:14px;color:#C9D6F2;min-height:20px;margin:0}
+#fallback{width:100%;min-height:150px;font-size:14px;display:none;background:#fff}
+.rule{background:var(--yellow);color:var(--navy);border-radius:16px;padding:14px 18px;margin:0 0 16px;font-size:16px;line-height:1.45}
+.rule b{font-weight:800}
+.rule a{color:var(--navy);font-weight:700}
+.field.key input{border-color:var(--yellow);background:#FFF8DD}
+.note{font-size:13px;color:#A9BADF;margin:4px 0 0;max-width:70ch}
+.sample{display:inline-block;font-size:12px;font-weight:600;color:var(--navy);background:var(--yellow);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.02em;text-transform:none}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Equipo Pulza</div>
+    <h1>Split de comisión</h1>
+    <p class="sub">Pon los datos del caso, elige cómo se reparten y mira cuánto se queda cada uno después de taxes.</p>
+  </header>
+
+  <div class="rule"><b>Regla de oro:</b> el split se liquida con el <b>% de comisión del agente con quien lo haces</b>, no con tu % de compensación. Antes de empezar, pregúntale su nivel y busca su % en la <a href="guia_compensacion.html">Guía de Compensación</a>.</div>
+
+  <div class="grid">
+    <section class="card" aria-label="Datos">
+      <h2>1. El caso <span class="sample" id="sampleTag">Ejemplo</span></h2>
+      <div class="row">
+        <div class="field"><label for="cliente">Cliente</label><input id="cliente" type="text" value="Maria Elena Miranda Vilchis" autocomplete="off"></div>
+        <div class="field"><label for="fuente">Fuente</label><input id="fuente" type="text" value="Incubadora" autocomplete="off"></div>
+        <div class="field"><label for="premium">Premium ($)</label><input id="premium" type="number" inputmode="decimal" min="0" step="any" value="1200"></div>
+        <div class="field"><label for="target">Target premium ($)</label><input id="target" type="number" inputmode="decimal" min="0" step="any" value="1200"></div>
+      </div>
+
+      <h2>2. Comisiones</h2>
+      <div class="row">
+        <div class="field key"><label for="pag">% de comisión del agente del split</label><input id="pag" type="number" inputmode="decimal" min="0" max="200" step="any" value="80"></div>
+        <div class="field"><label for="pmia">Mi % de comisión</label><input id="pmia" type="number" inputmode="decimal" min="0" max="200" step="any" value="80"></div>
+        <div class="field"><label for="padl">% de adelanto (para todos)</label><input id="padl" type="number" inputmode="decimal" min="0" max="100" step="any" value="75"></div>
+        <div class="field"><label for="manual">Adelanto que recibí ($)</label><input id="manual" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></div>
+      </div>
+      <p class="hint">Si escribes el adelanto que recibiste, se usa ese monto en lugar del cálculo. El split se liquida con el % del agente del split, no con el tuyo.</p>
+      <div class="field" style="margin-top:12px"><label for="base">El split se hace sobre</label>
+        <select id="base"><option value="adelanto" selected>El adelanto</option><option value="total">La comisión total</option></select>
+      </div>
+
+      <h2>3. El reparto</h2>
+      <div class="presets" id="presets" role="group" aria-label="Splits comunes">
+        <button type="button" data-v="50">50-50</button>
+        <button type="button" data-v="60">60-40</button>
+        <button type="button" data-v="70">70-30</button>
+        <button type="button" data-v="80">80-20</button>
+      </div>
+      <div class="row">
+        <div class="field"><label for="nomA">Tu nombre</label><input id="nomA" type="text" placeholder="Yo" autocomplete="off"></div>
+        <div class="field"><label for="nomB">Agente del split</label><input id="nomB" type="text" placeholder="Compañero/a" autocomplete="off"></div>
+        <div class="field"><label for="split">Tu parte (%)</label><input id="split" type="number" inputmode="decimal" min="0" max="100" step="any" value="50"></div>
+        <div class="field"><label for="splitB">Parte del agente (%)</label><input id="splitB" type="number" inputmode="decimal" min="0" max="100" step="any" value="50"></div>
+        <div class="field"><label for="taxA">Tus taxes (%)</label><input id="taxA" type="number" inputmode="decimal" min="0" max="100" step="any" value="8"></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i class="a" id="barA"></i><i class="b" id="barB"></i></div>
+      <div class="barlbl"><span id="lblA"></span><span id="lblB"></span></div>
+      <p class="hint" style="margin-top:12px">Cambia una de las dos partes y la otra se ajusta para sumar 100%.</p>
+    </section>
+
+    <div class="side" aria-live="polite">
+      <div class="adl"><div><span class="adl-t">Adelanto que recibes</span><span class="adl-s" id="adlSub"></span></div><strong id="adlVal"></strong></div>
+      <div class="steps" id="steps"></div>
+      <article class="person a">
+        <div class="who"><span class="name" id="rNomA"></span><span class="pct" id="rPctA"></span></div>
+        <div class="lines">
+          <div><span id="rRecLbl"></span><span id="rRec"></span></div>
+          <div class="minus"><span id="rPagoLbl"></span><span id="rPago"></span></div>
+          <div class="minus"><span id="rTaxLblA"></span><span id="rTaxA"></span></div>
+        </div>
+        <div class="net"><span>Te queda</span><strong id="rNetoA"></strong></div>
+      </article>
+      <article class="person b">
+        <div class="who"><span class="name" id="rNomB"></span><span class="pct" id="rPctB"></span></div>
+        <div class="lines"><div><span>Sobre la comisión del agente</span><span id="rBaseB"></span></div></div>
+        <div class="net"><span>Le corresponde</span><strong id="rNetoB"></strong></div>
+      </article>
+      <div class="actions">
+        <button type="button" class="btn main" id="copiar">Copiar resumen para WhatsApp</button>
+        <button type="button" class="btn alt" id="limpiar">Limpiar todo</button>
+      </div>
+      <p id="msg"></p>
+      <textarea id="fallback" readonly aria-label="Resumen para copiar"></textarea>
+      <p class="note">Los taxes se descuentan solo de lo que te queda a ti, porque la comisión te llega a ti. Es un estimado: valida tu número real con tu CPA.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+  var clamp=function(v){return Math.min(100,Math.max(0,v))};
+  var pctTxt=function(v){return (Math.round(v*100)/100)+'%'};
+
+  // Cálculo puro. El split se hace sobre la comisión al % del agente.
+  // Lo que recibes (adelanto o comisión total, a tu %) menos lo que le pagas al agente es lo tuyo antes de taxes.
+  function calcular(d){
+    var manual=d.manual>0;
+    var comMia=manual?(d.padl>0?d.manual/(d.padl/100):0):d.target*d.pmia/100;
+    var adelMio=manual?d.manual:comMia*d.padl/100;
+    var comAg=(manual&&d.pmia>0)?comMia*d.pag/d.pmia:d.target*d.pag/100;
+    var adelAg=comAg*d.padl/100;
+    var recibido=d.base==='total'?comMia:adelMio;
+    var baseAg=d.base==='total'?comAg:adelAg;
+    var pagoB=baseAg*(100-d.split)/100;
+    var brutoA=recibido-pagoB;
+    var taxA=Math.max(brutoA,0)*d.taxA/100;
+    return {manual:manual,comMia:comMia,adelMio:adelMio,comAg:comAg,adelAg:adelAg,recibido:recibido,baseAg:baseAg,pagoB:pagoB,brutoA:brutoA,taxA:taxA,netoA:brutoA-taxA,netoB:pagoB};
+  }
+
+  function datos(){
+    var pag=num('pag');
+    return {target:num('target'),pmia:num('pmia'),pag:pag,padl:num('padl'),manual:num('manual'),base:$('base').value,split:clamp(num('split')),taxA:clamp(num('taxA'))};
+  }
+  function nombres(){
+    return {a:$('nomA').value.trim()||'Yo', b:$('nomB').value.trim()||'Compañero/a'};
+  }
+
+  var ultimo=null;
+  function pintar(){
+    var d=datos(), r=calcular(d), n=nombres();
+    ultimo={d:d,r:r,n:n};
+    var sB=100-d.split;
+    var esTotal=d.base==='total';
+    $('barA').style.width=d.split+'%';
+    $('barB').style.width=sB+'%';
+    $('lblA').textContent=n.a+' '+pctTxt(d.split);
+    $('lblB').textContent=n.b+' '+pctTxt(sB);
+    document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.v)===d.split))});
+
+    $('adlVal').textContent=fmt.format(r.adelMio);
+    $('adlSub').textContent=r.manual?'Monto que escribiste a mano':pctTxt(d.padl)+' de la comisión de '+fmt.format(r.comMia);
+
+    $('steps').innerHTML=
+      '<div><span>Target premium</span><b>'+fmt.format(d.target)+'</b></div>'+
+      '<div><span>Tu comisión ('+pctTxt(d.pmia)+')</span><b>'+fmt.format(r.comMia)+'</b></div>'+
+      '<div><span>Comisión del agente del split ('+pctTxt(d.pag)+')</span><b>'+fmt.format(r.comAg)+'</b></div>'+
+      '<div><span>Base del split ('+(esTotal?'comisión total':'adelanto '+pctTxt(d.padl))+' del agente)</span><b>'+fmt.format(r.baseAg)+'</b></div>';
+
+
+    $('rNomA').textContent=n.a; $('rNomB').textContent=n.b;
+    $('rPctA').textContent=pctTxt(d.split); $('rPctB').textContent=pctTxt(sB);
+    $('rRecLbl').textContent=esTotal?'Comisión total que recibes':'Adelanto que recibes';
+    $('rRec').textContent=fmt.format(r.recibido);
+    $('rPagoLbl').textContent='Pago a '+n.b+' ('+pctTxt(sB)+')';
+    $('rPago').textContent='−'+fmt.format(r.pagoB);
+    $('rTaxLblA').textContent='Taxes '+pctTxt(d.taxA);
+    $('rTaxA').textContent='−'+fmt.format(r.taxA);
+    $('rNetoA').textContent=fmt.format(r.netoA);
+    $('rBaseB').textContent=fmt.format(r.baseAg);
+    $('rNetoB').textContent=fmt.format(r.netoB);
+  }
+
+  function resumen(){
+    var u=ultimo,d=u.d,r=u.r,n=u.n,sB=100-d.split,esTotal=d.base==='total';
+    var cli=$('cliente').value.trim(), fu=$('fuente').value.trim();
+    var l=['*Split de comisión*'];
+    if(cli) l.push('Cliente: '+cli+(fu?' ('+fu+')':''));
+    l.push('Target premium: '+fmt.format(d.target));
+    l.push('Adelanto que recibo ('+pctTxt(d.padl)+'): '+fmt.format(r.adelMio)+(r.manual?' (monto real)':''));
+    l.push('Mi comisión '+pctTxt(d.pmia)+': '+fmt.format(r.comMia));
+    l.push('Comisión de '+n.b+' '+pctTxt(d.pag)+': '+fmt.format(r.comAg));
+    l.push('Split '+pctTxt(d.split)+' / '+pctTxt(sB)+' sobre '+(esTotal?'la comisión total':'el adelanto')+' de '+n.b+': '+fmt.format(r.baseAg));
+    l.push('');
+    l.push('*'+n.b+'* ('+pctTxt(sB)+') le corresponde *'+fmt.format(r.netoB)+'*');
+    l.push('*'+n.a+'* recibe '+fmt.format(r.recibido)+' − pago a '+n.b+' '+fmt.format(r.pagoB)+' − taxes '+pctTxt(d.taxA)+' ('+fmt.format(r.taxA)+') = *'+fmt.format(r.netoA)+'*');
+    l.push('');
+    l.push('El split se liquida con el % de comisión de '+n.b+' ('+pctTxt(d.pag)+').');
+    l.push('Los taxes se descuentan solo de la parte de '+n.a+'. Estimado: valida con tu CPA.');
+    return l.join('\n');
+  }
+
+  // Las dos partes siempre suman 100
+  function desdeMia(){ var v=clamp(num('split')); $('splitB').value=String(Math.round((100-v)*100)/100); }
+  function desdeSuya(){ var v=clamp(num('splitB')); $('split').value=String(Math.round((100-v)*100)/100); }
+
+  document.addEventListener('input',function(e){
+    var id=e.target.id;
+    if(id==='split') desdeMia();
+    else if(id==='splitB') desdeSuya();
+    if(['cliente','fuente'].indexOf(id)>=0) $('sampleTag').style.display='none';
+    pintar();
+  });
+
+  document.querySelectorAll('#presets button').forEach(function(b){
+    b.addEventListener('click',function(){
+      $('split').value=b.dataset.v;
+      $('split').dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  });
+
+  $('copiar').addEventListener('click',function(){
+    var t=resumen(), fb=$('fallback');
+    function mostrar(){fb.value=t;fb.style.display='block';fb.focus();fb.select();$('msg').textContent='Selecciona el texto y cópialo.'}
+    try{
+      navigator.clipboard.writeText(t).then(function(){fb.style.display='none';$('msg').textContent='Resumen copiado. Pégalo en WhatsApp.'},mostrar);
+    }catch(err){mostrar()}
+  });
+
+  $('limpiar').addEventListener('click',function(){
+    ['cliente','fuente','premium','target','manual','nomA','nomB'].forEach(function(i){$(i).value=''});
+    $('pag').value='80'; $('pmia').value='80'; $('padl').value='75'; $('base').value='adelanto';
+    $('split').value='50'; $('splitB').value='50'; $('taxA').value='8';
+    $('sampleTag').style.display='none'; $('fallback').style.display='none'; $('msg').textContent='';
+    pintar();
+  });
+
+  pintar();
+})();
+</script>
+
+</body>
+</html>
