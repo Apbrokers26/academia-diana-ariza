@@ -818,6 +818,31 @@ function loadAgentData() {
   }
 }
 
+
+// ── ENLACE DIRECTO A UN MÓDULO: ?modulo=11 ──
+var __goMod = (function(){
+  var m = /[?&]modulo=(\d+)/.exec(location.search) || /#modulo-(\d+)/.exec(location.hash);
+  return m ? parseInt(m[1], 10) : 0;
+})();
+function goDeep() {
+  if (!__goMod) return;
+  var n = __goMod; __goMod = 0;
+  for (var i = 0; i < moduleData.length; i++) {
+    if (moduleData[i].id === n) { openModule(i); return; }
+  }
+}
+window.addEventListener('load', function() {
+  if (!__goMod) return;
+  var ok = localStorage.getItem("gate_ok") && localStorage.getItem("agentProfile");
+  if (ok) { loadAgentData(); show("academy"); renderModules(); goDeep(); return; }
+  var m = null;
+  for (var i = 0; i < moduleData.length; i++) if (moduleData[i].id === __goMod) m = moduleData[i];
+  if (m) {
+    var t = document.querySelector('#code-panel p');
+    if (t) t.textContent = 'Ingresa tu nombre y código de acceso para ir al Módulo ' + m.id + ': ' + m.title;
+  }
+});
+
 // ── NAVIGATION ──
 function show(id) {
   ['landing','leadform','nolicense','survey','result','videow','academy','moddetail']
@@ -862,14 +887,14 @@ function tryCode() {
       if (savedMedals) medals = JSON.parse(savedMedals);
       const savedCompleted = localStorage.getItem("completed_" + profile.email);
       if (savedCompleted) JSON.parse(savedCompleted).forEach(function(i) { completed.add(parseInt(i)); });
-      show("academy"); renderModules(); return;
+      localStorage.setItem("gate_ok","1"); show("academy"); renderModules(); goDeep(); return;
     }
   }
 
   // Primera vez - guardar nombre y entrar directo
   agentProfile = {name: nameVal, email: "", phone: "", dob: "", state: "", address: "", joinDate: new Date().toLocaleDateString()};
   localStorage.setItem("agentProfile", JSON.stringify(agentProfile));
-  show("academy"); renderModules();
+  localStorage.setItem("gate_ok","1"); show("academy"); renderModules(); goDeep();
 }
 
 // ── REGISTRO AGENTE ──
