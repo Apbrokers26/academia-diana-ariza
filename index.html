@@ -552,22 +552,21 @@ const DISC_Q = [
     <div class="acad-title gold">Top Producer</div>
     <div class="divider"></div>
     <p style="color:#101D42;font-size:14px;margin-bottom:20px;line-height:1.8;text-align:center;padding:0 8px;opacity:.9">
-      Haz parte del equipo latino más grande de la <strong style="color:#101D42">Industria de Seguros de Vida en Estados Unidos</strong> y conviértete en un Top Producer con esta academia y mi acompañamiento diario.
+      Academia exclusiva para los agentes del <strong style="color:#101D42">Equipo Pulza</strong>. Ingresa con tu nombre y tu código de acceso para seguir tu camino a Top Producer.
     </p>
     <div class="features-box">
       <div class="features-label">INCLUYE:</div>
       <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">14 módulos para convertirte en Top Producer</span></div>
-      <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">Evaluación DISC de perfil antes de ingresar</span></div>
       <div class="feature-item"><div class="feature-dot"></div><span class="feature-text">Avanza a tu medida — tu progreso guardado con tu nombre</span></div>
     </div>
-    <button class="btn btn-gold" 
+    <button class="btn btn-gold hidden" id="btn-join" 
 onclick="fbq('track', 'Lead'); show('leadform')" 
 style="font-size:20px;padding:22px 36px;letter-spacing:2px;text-transform:uppercase;font-weight:900;border-radius:16px;width:100%;background:linear-gradient(135deg,#0066FF,#00C2FF)">
   QUIERO SER PARTE DEL EQUIPO
 </button>
-    <button class="btn btn-ghost" onclick="toggleCode()">Ya hago parte del equipo</button>
-    <div id="code-panel" class="hidden code-box">
-      <p style="color:#101D42;font-size:12px;font-weight:700;margin-bottom:8px">Ingresa tu nombre y codigo de acceso:</p>
+    <button class="btn btn-ghost hidden" id="btn-have" onclick="toggleCode()">Ya hago parte del equipo</button>
+    <div id="code-panel" class="code-box">
+      <p style="color:#101D42;font-size:12px;font-weight:700;margin-bottom:8px">Ingresa tu nombre y código de acceso:</p>
       <input type="text" id="agent-name-input" class="code-input" placeholder="TU NOMBRE EN MAYUSCULAS" style="margin-bottom:6px;text-transform:uppercase" onkeydown="if(event.key==='Enter')tryCode()"/>
       <input type="text" id="code-input" class="code-input" placeholder="CODIGO DE ACCESO" style="text-transform:uppercase;letter-spacing:3px" onkeydown="if(event.key==='Enter')tryCode()"/>
       <p id="code-err" class="err-msg hidden"></p>
