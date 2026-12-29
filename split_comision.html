@@ -69,6 +69,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{font-family:var(--font);font-size:16px;font-weight:700;border:0;border-radius:12px;padding:13px 20px;cursor:pointer}
 .btn.main{background:var(--yellow);color:var(--navy);flex:1 1 200px}
+#calcular{background:#fff}
 .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 #msg{font-size:14px;color:#C9D6F2;min-height:20px;margin:0}
 #fallback{width:100%;min-height:150px;font-size:14px;display:none;background:#fff}
@@ -124,6 +125,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
         <div class="field"><label for="split">Tu parte (%)</label><input id="split" type="number" inputmode="decimal" min="0" max="100" step="any" value="50"></div>
         <div class="field"><label for="splitB">Parte del agente (%)</label><input id="splitB" type="number" inputmode="decimal" min="0" max="100" step="any" value="50"></div>
         <div class="field"><label for="taxA">Tus taxes (%)</label><input id="taxA" type="number" inputmode="decimal" min="0" max="100" step="any" value="8"></div>
+        <div class="field key"><label for="taxB">Taxes del agente del split (%)</label><input id="taxB" type="number" inputmode="decimal" min="0" max="100" step="any" value="15"></div>
       </div>
       <div class="bar" aria-hidden="true"><i class="a" id="barA"></i><i class="b" id="barB"></i></div>
       <div class="barlbl"><span id="lblA"></span><span id="lblB"></span></div>
@@ -144,16 +146,17 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
       </article>
       <article class="person b">
         <div class="who"><span class="name" id="rNomB"></span><span class="pct" id="rPctB"></span></div>
-        <div class="lines"><div><span>Sobre la comisión del agente</span><span id="rBaseB"></span></div></div>
-        <div class="net"><span>Le corresponde</span><strong id="rNetoB"></strong></div>
+        <div class="lines"><div><span>Sobre la comisión del agente</span><span id="rBaseB"></span></div><div><span id="rPartLbl"></span><span id="rPartB"></span></div><div class="minus"><span id="rTaxLblB"></span><span id="rTaxB"></span></div></div>
+        <div class="net"><span>Neto a pagar</span><strong id="rNetoB"></strong></div>
       </article>
       <div class="actions">
+        <button type="button" class="btn main" id="calcular">Calcular</button>
         <button type="button" class="btn main" id="copiar">Copiar resumen para WhatsApp</button>
         <button type="button" class="btn alt" id="limpiar">Limpiar todo</button>
       </div>
       <p id="msg"></p>
       <textarea id="fallback" readonly aria-label="Resumen para copiar"></textarea>
-      <p class="note">Los taxes se descuentan solo de lo que te queda a ti, porque la comisión te llega a ti. Es un estimado: valida tu número real con tu CPA.</p>
+      <p class="note">Los taxes se descuentan de la parte de cada uno, con el % que escribas arriba. Es un estimado: valida tu número real con tu CPA.</p>
     </div>
   </div>
 </div>
@@ -179,12 +182,13 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
     var pagoB=baseAg*(100-d.split)/100;
     var brutoA=recibido-pagoB;
     var taxA=Math.max(brutoA,0)*d.taxA/100;
-    return {manual:manual,comMia:comMia,adelMio:adelMio,comAg:comAg,adelAg:adelAg,recibido:recibido,baseAg:baseAg,pagoB:pagoB,brutoA:brutoA,taxA:taxA,netoA:brutoA-taxA,netoB:pagoB};
+    var taxB=Math.max(pagoB,0)*d.taxB/100;
+    return {manual:manual,comMia:comMia,adelMio:adelMio,comAg:comAg,adelAg:adelAg,recibido:recibido,baseAg:baseAg,pagoB:pagoB,brutoA:brutoA,taxA:taxA,taxB:taxB,netoA:brutoA-taxA,netoB:pagoB-taxB};
   }
 
   function datos(){
     var pag=num('pag');
-    return {target:num('target'),pmia:num('pmia'),pag:pag,padl:num('padl'),manual:num('manual'),base:$('base').value,split:clamp(num('split')),taxA:clamp(num('taxA'))};
+    return {target:num('target'),pmia:num('pmia'),pag:pag,padl:num('padl'),manual:num('manual'),base:$('base').value,split:clamp(num('split')),taxA:clamp(num('taxA')),taxB:clamp(num('taxB'))};
   }
   function nombres(){
     return {a:$('nomA').value.trim()||'Yo', b:$('nomB').value.trim()||'Compañero/a'};
@@ -223,6 +227,10 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
     $('rNetoA').textContent=fmt.format(r.netoA);
     $('rBaseB').textContent=fmt.format(r.baseAg);
     $('rNetoB').textContent=fmt.format(r.netoB);
+    $('rPartLbl').textContent='Su parte ('+pctTxt(sB)+')';
+    $('rPartB').textContent=fmt.format(r.pagoB);
+    $('rTaxLblB').textContent='Taxes '+pctTxt(d.taxB);
+    $('rTaxB').textContent='−'+fmt.format(r.taxB);
   }
 
   function resumen(){
@@ -236,11 +244,11 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
     l.push('Comisión de '+n.b+' '+pctTxt(d.pag)+': '+fmt.format(r.comAg));
     l.push('Split '+pctTxt(d.split)+' / '+pctTxt(sB)+' sobre '+(esTotal?'la comisión total':'el adelanto')+' de '+n.b+': '+fmt.format(r.baseAg));
     l.push('');
-    l.push('*'+n.b+'* ('+pctTxt(sB)+') le corresponde *'+fmt.format(r.netoB)+'*');
+    l.push('*'+n.b+'* ('+pctTxt(sB)+'): '+fmt.format(r.pagoB)+' − taxes '+pctTxt(d.taxB)+' ('+fmt.format(r.taxB)+') = *'+fmt.format(r.netoB)+' neto a pagar*');
     l.push('*'+n.a+'* recibe '+fmt.format(r.recibido)+' − pago a '+n.b+' '+fmt.format(r.pagoB)+' − taxes '+pctTxt(d.taxA)+' ('+fmt.format(r.taxA)+') = *'+fmt.format(r.netoA)+'*');
     l.push('');
     l.push('El split se liquida con el % de comisión de '+n.b+' ('+pctTxt(d.pag)+').');
-    l.push('Los taxes se descuentan solo de la parte de '+n.a+'. Estimado: valida con tu CPA.');
+    l.push('Estimado: valida los taxes con tu CPA.');
     return l.join('\n');
   }
 
@@ -274,10 +282,22 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
   $('limpiar').addEventListener('click',function(){
     ['cliente','fuente','premium','target','manual','nomA','nomB'].forEach(function(i){$(i).value=''});
     $('pag').value='80'; $('pmia').value='80'; $('padl').value='75'; $('base').value='adelanto';
-    $('split').value='50'; $('splitB').value='50'; $('taxA').value='8';
+    $('split').value='50'; $('splitB').value='50'; $('taxA').value='8'; $('taxB').value='15';
     $('sampleTag').style.display='none'; $('fallback').style.display='none'; $('msg').textContent='';
     pintar();
   });
+
+  function calcularYMostrar(){
+    pintar();
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    var side=document.querySelector('.side');if(side&&side.scrollIntoView)side.scrollIntoView({behavior:'smooth',block:'start'});
+    $('msg').textContent='Calculado.';
+  }
+  $('calcular').addEventListener('click',calcularYMostrar);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();calcularYMostrar()}
+  });
+  document.addEventListener('change',pintar);
 
   pintar();
 })();
