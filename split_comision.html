@@ -234,21 +234,18 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
   }
 
   function resumen(){
+    // Este resumen se comparte con el agente del split: no incluye lo que gana quien lo envía.
     var u=ultimo,d=u.d,r=u.r,n=u.n,sB=100-d.split,esTotal=d.base==='total';
     var cli=$('cliente').value.trim(), fu=$('fuente').value.trim();
     var l=['*Split de comisión*'];
     if(cli) l.push('Cliente: '+cli+(fu?' ('+fu+')':''));
     l.push('Target premium: '+fmt.format(d.target));
-    l.push('Adelanto que recibo ('+pctTxt(d.padl)+'): '+fmt.format(r.adelMio)+(r.manual?' (monto real)':''));
-    l.push('Mi comisión '+pctTxt(d.pmia)+': '+fmt.format(r.comMia));
     l.push('Comisión de '+n.b+' '+pctTxt(d.pag)+': '+fmt.format(r.comAg));
     l.push('Split '+pctTxt(d.split)+' / '+pctTxt(sB)+' sobre '+(esTotal?'la comisión total':'el adelanto')+' de '+n.b+': '+fmt.format(r.baseAg));
     l.push('');
     l.push('*'+n.b+'* ('+pctTxt(sB)+'): '+fmt.format(r.pagoB)+' − taxes '+pctTxt(d.taxB)+' ('+fmt.format(r.taxB)+') = *'+fmt.format(r.netoB)+' neto a pagar*');
-    l.push('*'+n.a+'* recibe '+fmt.format(r.recibido)+' − pago a '+n.b+' '+fmt.format(r.pagoB)+' − taxes '+pctTxt(d.taxA)+' ('+fmt.format(r.taxA)+') = *'+fmt.format(r.netoA)+'*');
     l.push('');
-    l.push('El split se liquida con el % de comisión de '+n.b+' ('+pctTxt(d.pag)+').');
-    l.push('Estimado: valida los taxes con tu CPA.');
+    l.push('El split se liquida con el % de comisión de '+n.b+' ('+pctTxt(d.pag)+'). Estimado: valida los taxes con tu CPA.');
     return l.join('\n');
   }
 
