@@ -152,6 +152,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
       <div class="actions">
         <button type="button" class="btn main" id="calcular">Calcular</button>
         <button type="button" class="btn main" id="copiar">Copiar resumen para WhatsApp</button>
+        <button type="button" class="btn alt" id="pdf">Descargar PDF para el agente</button>
         <button type="button" class="btn alt" id="limpiar">Limpiar todo</button>
       </div>
       <p id="msg"></p>
@@ -161,6 +162,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -282,6 +284,54 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
     $('split').value='50'; $('splitB').value='50'; $('taxA').value='8'; $('taxB').value='15';
     $('sampleTag').style.display='none'; $('fallback').style.display='none'; $('msg').textContent='';
     pintar();
+  });
+
+
+  // PDF de soporte para el agente del split: no incluye lo que gana quien lo genera.
+  $('pdf').addEventListener('click',function(){
+    pintar();
+    var J=window.jspdf&&window.jspdf.jsPDF;
+    if(!J){$('msg').textContent='No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.';return}
+    var u=ultimo,d=u.d,r=u.r,n=u.n,sB=100-d.split,esTotal=d.base==='total';
+    var cli=$('cliente').value.trim(), fu=$('fuente').value.trim();
+    var hoy=new Date().toLocaleDateString('es-US',{year:'numeric',month:'long',day:'numeric'});
+    var doc=new J({unit:'pt',format:'letter'}), W=612, M=48, y=0;
+    doc.setFillColor(16,29,66);doc.rect(0,0,W,96,'F');
+    doc.setFillColor(242,194,48);doc.rect(0,96,W,4,'F');
+    doc.setTextColor(242,194,48);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('EQUIPO PULZA',M,38);
+    doc.setTextColor(255,255,255);doc.setFontSize(24);doc.text('Liquidación de split',M,68);
+    doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(201,214,242);doc.text(hoy,W-M,68,{align:'right'});
+    y=132;
+    doc.setTextColor(16,29,66);
+    function dato(a,b){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,102,131);doc.text(a.toUpperCase(),M,y);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(16,29,66);doc.text(b,M,y+16);y+=40}
+    if(cli)dato('Cliente',cli+(fu?'  ('+fu+')':''));
+    dato('Agente del split',n.b);
+    if(n.a&&n.a!=='Yo')dato('Liquidado por',n.a);
+    y+=4;doc.setDrawColor(220,228,242);doc.line(M,y,W-M,y);y+=26;
+    function fila(a,b,neg,fuerte){
+      doc.setFont('helvetica',fuerte?'bold':'normal');doc.setFontSize(fuerte?14:12);doc.setTextColor(16,29,66);
+      doc.text(a,M,y);
+      if(neg)doc.setTextColor(192,57,43);
+      doc.text(b,W-M,y,{align:'right'});
+      y+=fuerte?0:12;doc.setDrawColor(235,239,247);if(!fuerte)doc.line(M,y,W-M,y);y+=fuerte?0:14;
+    }
+    fila('Target premium',fmt.format(d.target));
+    fila('Comisión de '+n.b+' ('+pctTxt(d.pag)+')',fmt.format(r.comAg));
+    fila('Base del split ('+(esTotal?'comisión total':'adelanto '+pctTxt(d.padl))+')',fmt.format(r.baseAg));
+    fila('Split '+pctTxt(d.split)+' / '+pctTxt(sB),'');
+    fila('Parte de '+n.b+' ('+pctTxt(sB)+')',fmt.format(r.pagoB));
+    fila('Taxes '+pctTxt(d.taxB),'-'+fmt.format(r.taxB),true);
+    y+=6;
+    doc.setFillColor(242,194,48);doc.roundedRect(M,y,W-2*M,56,8,8,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(16,29,66);doc.text('Neto a pagar a '+n.b,M+16,y+34);
+    doc.setFontSize(22);doc.text(fmt.format(r.netoB),W-M-16,y+36,{align:'right'});
+    y+=90;
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(91,102,131);
+    var nota=doc.splitTextToSize('El split se liquida con el % de comisión de '+n.b+' ('+pctTxt(d.pag)+'), no con el % de quien liquida. Los valores son un estimado: los taxes y el monto final deben validarse con un contador (CPA). Este documento es un soporte de la liquidación y no reemplaza el estado de comisiones de la compañía.',W-2*M);
+    doc.text(nota,M,y);
+    var nom=('Split_'+(cli||n.b)+'_'+new Date().toISOString().slice(0,10)).replace(/[^A-Za-z0-9_-]+/g,'_');
+    doc.save(nom+'.pdf');
+    $('msg').textContent='PDF descargado. Envíaselo al agente por WhatsApp o correo.';
   });
 
   function calcularYMostrar(){
