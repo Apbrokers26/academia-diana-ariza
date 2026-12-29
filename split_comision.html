@@ -152,7 +152,8 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
       <div class="actions">
         <button type="button" class="btn main" id="calcular">Calcular</button>
         <button type="button" class="btn main" id="copiar">Copiar resumen para WhatsApp</button>
-        <button type="button" class="btn alt" id="pdf">Descargar PDF para el agente</button>
+        <button type="button" class="btn main" id="pdfshare">Enviar PDF al agente</button>
+        <button type="button" class="btn alt" id="pdf">Descargar PDF</button>
         <button type="button" class="btn alt" id="limpiar">Limpiar todo</button>
       </div>
       <p id="msg"></p>
@@ -288,7 +289,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
 
 
   // PDF de soporte para el agente del split: no incluye lo que gana quien lo genera.
-  $('pdf').addEventListener('click',function(){
+  function hacerPdf(compartir){
     pintar();
     var J=window.jspdf&&window.jspdf.jsPDF;
     if(!J){$('msg').textContent='No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.';return}
@@ -330,9 +331,21 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
     var nota=doc.splitTextToSize('El split se liquida con el % de comisión de '+n.b+' ('+pctTxt(d.pag)+'), no con el % de quien liquida. Los valores son un estimado: los taxes y el monto final deben validarse con un contador (CPA). Este documento es un soporte de la liquidación y no reemplaza el estado de comisiones de la compañía.',W-2*M);
     doc.text(nota,M,y);
     var nom=('Split_'+(cli||n.b)+'_'+new Date().toISOString().slice(0,10)).replace(/[^A-Za-z0-9_-]+/g,'_');
+    if(compartir){
+      var blob=doc.output('blob'), file=new File([blob],nom+'.pdf',{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'Liquidación de split',text:'Liquidación de split - '+(cli||n.b)}).then(function(){$('msg').textContent='PDF listo para enviar.'}).catch(function(err){if(err&&err.name!=='AbortError'){doc.save(nom+'.pdf');$('msg').textContent='No se pudo abrir el menú de compartir. El PDF se descargó: envíalo desde tus archivos.'}});
+        return;
+      }
+      doc.save(nom+'.pdf');
+      $('msg').textContent='Tu navegador no deja compartir directo. El PDF se descargó: envíalo desde tus archivos.';
+      return;
+    }
     doc.save(nom+'.pdf');
     $('msg').textContent='PDF descargado. Envíaselo al agente por WhatsApp o correo.';
-  });
+  }
+  $('pdf').addEventListener('click',function(){hacerPdf(false)});
+  $('pdfshare').addEventListener('click',function(){hacerPdf(true)});
 
   function calcularYMostrar(){
     pintar();
