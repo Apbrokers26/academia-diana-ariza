@@ -103,7 +103,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
       <h2>2. Comisiones</h2>
       <div class="row">
         <div class="field key"><label for="pag">% de comisión del agente del split</label><input id="pag" type="number" inputmode="decimal" min="0" max="200" step="any" value="80"></div>
-        <div class="field"><label for="pmia">Mi % de comisión</label><input id="pmia" type="number" inputmode="decimal" min="0" max="200" step="any" value="80"></div>
+        <div class="field"><label for="pmia">Mi % de comisión (si lo dejas vacío usa el del agente)</label><input id="pmia" type="number" inputmode="decimal" min="0" max="200" step="any" value="80" placeholder="Igual al del agente"></div>
         <div class="field"><label for="padl">% de adelanto (para todos)</label><input id="padl" type="number" inputmode="decimal" min="0" max="100" step="any" value="75"></div>
         <div class="field"><label for="manual">Adelanto que recibí ($)</label><input id="manual" type="number" inputmode="decimal" min="0" step="any" placeholder="Opcional"></div>
       </div>
@@ -188,7 +188,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid #7AB0FF;outline-
 
   function datos(){
     var pag=num('pag');
-    return {target:num('target'),pmia:num('pmia'),pag:pag,padl:num('padl'),manual:num('manual'),base:$('base').value,split:clamp(num('split')),taxA:clamp(num('taxA')),taxB:clamp(num('taxB'))};
+    return {target:num('target'),pmia:num('pmia')||pag,pag:pag,padl:num('padl'),manual:num('manual'),base:$('base').value,split:clamp(num('split')),taxA:clamp(num('taxA')),taxB:clamp(num('taxB'))};
   }
   function nombres(){
     return {a:$('nomA').value.trim()||'Yo', b:$('nomB').value.trim()||'Compañero/a'};
